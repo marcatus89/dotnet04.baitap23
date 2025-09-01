@@ -1,0 +1,102 @@
+@page "/form2"
+<PageTitle>FORM 2</PageTitle>
+<h1>FORM 2</h1>
+<div class="d-flex justify-content-center mt-5">
+    <div class="card-body shadow p-4" style="width:700px">
+        <h3 class="card-title text-center mb-4">Course Registration Form</h3>
+        <EditForm Model=@users OnValidSubmit="HandleValidSubmit">
+            <DataAnnotationsValidator />
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="fullname" placeholder="Full Name" @bind="users.fullname" />
+                <label for="fullname">Full Name</label>
+                <ValidationMessage For="@(() => users.fullname)" class="text-danger" />
+
+            </div>
+            <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" placeholder="email" @bind="users.email" />
+                <label for="email">Email</label>
+                <ValidationMessage For="@(() => users.email)" class="text-danger" />
+            </div>
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="phonenumber" placeholder="PhoneNumber"
+                    @bind="users.phone" />
+                <label for="phonenumber">Phone Number</label>
+                <ValidationMessage For="@(() => users.phone)" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label for="Service" class="form-label">Select Course</label>
+                <select id="Service" class="form-select" @bind="users.course">
+                    <option selected>Choose...</option>
+                    <option>FullStack C</option>
+                    <option>FullStack JavaScipt</option>
+                    <option>FullStack Java</option>
+                    <option>FullStack PHP</option>
+                    <option>FullStack Python</option>
+                </select>
+                <ValidationMessage For="@(() => users.course)" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Study Mode</label><br>
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="studymode" id="online" value="false" checked="@users.agree.Equals(false)" />
+                    <label for="online" class="form-check-label">Online</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input" name="studymode" id="offline" value="true" checked="@users.agree.Equals(true)" />
+                    <label for="offline" class="form-check-label">Offline</label>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="startdate" class="form-label">Select Start Date</label>
+                <input type="date" class="form-control" id="startdate" @bind="@users.date" />
+                <ValidationMessage For="@(() => users.date)" class="text-danger" />
+            </div>
+            <div class="form-floating mb-3">
+                <textarea class="form-control" id="message" placeholder="Message"
+                    style="height:160px; padding-top:30px; line-height:1.2;" @bind="users.comment"></textarea>
+                <label for="message">Comments Or Notes</label>
+                <ValidationMessage For="@(() => users.comment)" class="text-danger" />
+            </div>
+            <div class="mb-3">
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" class="form-check-input" name="agree" id="agree" value="true" checked="@users.agree.Equals(true)" />
+                    <label for="agree" class="form-check-label">I agree to the terms and conditions</label>
+                    <ValidationMessage For="@(() => users.agree)" class="text-danger" />
+                </div>
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-success">Submit</button>
+            </div>
+        </EditForm>
+    </div>
+    <div class="m-4">
+        <p><strong>Full Name:</strong> @users.fullname</p>
+        <p><strong>Email:</strong> @users.email</p>
+        <p><strong>Phone Number:</strong> @users.phone</p>
+        <p><strong>Course:</strong> @users.course</p>
+        <p><strong>Study Mode:</strong> @users.studymode</p>
+        <p><strong>Start Date:</strong> @users.date</p>
+        <p><strong>Comments Or Notes:</strong> @users.comment</p>
+        <p><strong>Agree:</strong> @users.agree</p>
+    </div>
+</div>
+@code
+{
+    private UserRegister users = new UserRegister();
+    private void ChangeAgree(bool value)
+    {
+        users.agree = value;
+    }
+    private void HandleValidSubmit()
+    {
+        Console.WriteLine("Form Submitted Successfully");
+        Console.WriteLine($"Full Name:{users.fullname}");
+        Console.WriteLine($"Email:{users.email}");
+        Console.WriteLine($"Phone Number:{users.phone}");
+        Console.WriteLine($"Course:{users.course}");
+        Console.WriteLine($"Study Mode:{users.studymode}");
+        Console.WriteLine($"Starting date:{users.date}");
+        Console.WriteLine($"Comments:{users.comment}");
+        Console.WriteLine($"Agree:{users.agree}");
+    }
+}

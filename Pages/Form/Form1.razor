@@ -1,0 +1,85 @@
+@page "/"
+<PageTitle>FORM 1</PageTitle>
+<h1>FORM 1</h1>
+<div class="d-flex justify-content-center mt-5">
+    <div class="card-body shadow p-4" style="width:700px">
+        <h3 class="card-title text-center mb-4">Customer Contact Form</h3>
+        <EditForm Model=@user OnValidSubmit="HandleSubmit">
+            <DataAnnotationsValidator/>
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="fullname" placeholder="Full Name" @bind="user.fullname"/>
+                <label for="fullname">Full Name</label>
+                <ValidationMessage For="@(()=>user.fullname)" class="text-warning"/>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="email" class="form-control" id="email" placeholder="email" @bind="user.email"/>
+                <label for="email">Email</label>
+                <ValidationMessage For="@(()=>user.email)" class="text-warning"/>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="phonenumber" placeholder="PhoneNumber" @bind="user.phone"/>
+                <label for="phonenumber">Phone Number</label>
+                <ValidationMessage For="(()=>user.phone)" class="text-warning"/>
+            </div>
+            <div class="form-floating mb-3">
+                <input type="text" class="form-control" id="address" placeholder="Address" @bind="user.address"/>
+                <label for="address" >Address</label>
+            </div>
+            <div class="form-floating mb-3">
+                <textarea class="form-control" id="message" placeholder="Message" style="height:160px; padding-top:30px; line-height:1.2;" @bind="user.message"></textarea>
+                <label for="message">Message</label>
+                <ValidationMessage For="@(()=>user.message)" class="text-warning" />
+            </div>
+            <div class="mb-3">
+                <label for="Service" class="form-label">Select Service</label>
+                <select id="Service" class="form-select" @bind="user.service">
+                    <option selected>Choose...</option>
+                    <option>FullStack C#</option>
+                    <option>FullStack JavaScipt</option>
+                    <option>FullStack Java</option>
+                    <option>FullStack PHP</option>
+                    <option>FullStack Python</option>
+                </select>
+                <ValidationMessage For="@(()=>user.service)" class="text-warning"/>
+            </div>
+            <div class="mb-3">
+                <div class="form-check form-check-inline">
+                    <input type="checkbox" class="form-check-input" name="agree" id="agree" value="true" checked="@user.agree.Equals(true)" @onchange="()=>ChangeAgree(true)"/>
+                    <label for="agree" class="form-check-label">I agree to the terms and conditions</label>
+                    <ValidationMessage For="@(()=>user.agree)" class="text-warning"/>
+                </div>
+            </div>
+            <div class="d-grid">
+            <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </EditForm>
+
+    </div>
+        <div class="m-4">
+        <h3>Contact Information</h3>
+        <p><strong>Full Name:@user.fullname</strong> </p>
+        <p><strong>Email:@user.email</strong> </p>
+        <p><strong>Phone Number:@user.phone</strong> </p>
+        <p><strong>Address:@user.address</strong> </p>
+        <p><strong>Message:@user.message</strong> </p>
+        <p><strong>Service:@user.service</strong> </p>
+        <p><strong>Agree:@user.agree</strong> </p>
+    </div>
+</div>
+@code {
+    private UserRegisterViewModel user= new UserRegisterViewModel();
+    private void ChangeAgree(bool agree)
+    {
+        user.agree=agree;
+    }
+    private void HandleSubmit() 
+    {
+        Console.WriteLine($"Full Name:{user.fullname}");
+        Console.WriteLine($"Email:{user.email}");
+        Console.WriteLine($"Phone Number:{user.phone}");
+        Console.WriteLine($"Adresss:{user.address}");
+        Console.WriteLine($"Message:{user.message}");
+        Console.WriteLine($"Service:{user.service}");
+        Console.WriteLine($"Agree:{user.agree}");
+    }
+}

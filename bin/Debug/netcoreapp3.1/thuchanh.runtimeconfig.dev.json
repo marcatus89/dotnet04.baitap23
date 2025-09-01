@@ -1,0 +1,8 @@
+{
+  "runtimeOptions": {
+    "additionalProbingPaths": [
+      "/Users/lethien/.dotnet/store/|arch|/|tfm|",
+      "/Users/lethien/.nuget/packages"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+@namespace thuchanh.Shared
+@inherits LayoutComponentBase
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<div class="sidebar">
+    
+        <ul class="nav flex-column">
+        <li class="nav-item px-3">
+            <NavLink ActiveClass="active" aria-current="page" href="/" Match="NavLinkMatch.All">
+                <span><i class="fa-solid fa-indent"></i></span> Form 1
+            </NavLink>
+        </li>
+        <li class="nav-item px-3">
+            <NavLink ActiveClass="active" aria-current="page" href="/form2" Match="NavLinkMatch.Prefix">
+                <span><i class="fa-solid fa-outdent"></i></span> Form 2
+            </NavLink>
+        </li>
+        </ul>
+</div>
+<section>
+    @Body
+</section>
